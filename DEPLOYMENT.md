@@ -1,11 +1,17 @@
-# MADALAB · V5
-Landing estática sin backend, sin analítica de terceros ni captura de información personal.
+# MADALAB · V6 multipágina
 
-- `index.html`: contenido, SEO y datos estructurados.
-- `assets/site-v5.css`: estilos, accesibilidad y diseño adaptable.
-- `assets/site-v5.js`: navegación, horarios (zona de Buenos Aires, sin feriados), buscador, checklist, consultas e instalación.
-- `manifest.webmanifest` y `sw.js`: instalación en navegadores compatibles y caché offline de la información pública tras una visita online exitosa.
-- Para actualizar la caché, cambiar VERSION en `sw.js`, y si se cambia CSS/JS, versionar sus nombres y actualizar las referencias del HTML y el array RESOURCES.
-- En `assets/site-v5.js`, completar `portalUrl` con la URL HTTPS oficial del proveedor externo cuando se reciba. No crear un inicio de sesión local ni almacenar resultados en Pages.
-- Las imágenes de atención y laboratorio son ilustrativas. Sustituirlas por fotografías reales autorizadas cuando estén disponibles.
-- Las especialidades son áreas de consulta: validar prestaciones, cobertura, horarios especiales y modalidades con la dirección técnica antes de retirar las aclaraciones.
+Sitio estático de siete páginas en GitHub Pages. Cada directorio contiene su propio HTML; no requiere servidor, base de datos ni un router de JavaScript.
+
+- `index.html`: portada y accesos directos.
+- `horarios/index.html`: horarios de extracción y atención general.
+- `estudios/index.html`: 16 áreas de consulta, búsqueda y filtros.
+- `pacientes/index.html`: preparación, checklist imprimible, cobertura y FAQ.
+- `resultados/index.html`: modalidad de entrega y futuro portal.
+- `nosotros/index.html`: laboratorio y dirección técnica.
+- `contacto/index.html`: dirección, canales y consultas guiadas.
+- `assets/site-v6.css`, `assets/site-v6.js`: estilos y funciones compartidas.
+- `manifest.webmanifest`, `sw.js`: instalación compatible y caché de páginas públicas. Versionar el caché y actualizar los recursos al modificar archivos.
+- `sitemap.xml`: siete URLs canónicas. Las páginas tienen metadatos únicos y migas de pan estructuradas.
+- Los antiguos enlaces con #horarios, #servicios, #pacientes, etc. se redirigen a la nueva página correspondiente mediante JavaScript.
+- Completar `portalUrl` en el JS con la URL HTTPS oficial del proveedor de resultados cuando se reciba. No almacenar resultados en GitHub Pages.
+- Fotografías ilustrativas; especialidades sujetas a confirmación; estado horario no considera feriados.
