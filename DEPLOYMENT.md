@@ -1,17 +1,14 @@
-# MADALAB · V6 multipágina
+# MADALAB · V7
 
-Sitio estático de siete páginas en GitHub Pages. Cada directorio contiene su propio HTML; no requiere servidor, base de datos ni un router de JavaScript.
+Sitio multipágina estático en GitHub Pages. Siete páginas con información breve y sin eslóganes, redundancias ni funciones que no aportan a las consultas.
 
-- `index.html`: portada y accesos directos.
-- `horarios/index.html`: horarios de extracción y atención general.
-- `estudios/index.html`: 16 áreas de consulta, búsqueda y filtros.
-- `pacientes/index.html`: preparación, checklist imprimible, cobertura y FAQ.
-- `resultados/index.html`: modalidad de entrega y futuro portal.
-- `nosotros/index.html`: laboratorio y dirección técnica.
-- `contacto/index.html`: dirección, canales y consultas guiadas.
-- `assets/site-v6.css`, `assets/site-v6.js`: estilos y funciones compartidas.
-- `manifest.webmanifest`, `sw.js`: instalación compatible y caché de páginas públicas. Versionar el caché y actualizar los recursos al modificar archivos.
-- `sitemap.xml`: siete URLs canónicas. Las páginas tienen metadatos únicos y migas de pan estructuradas.
-- Los antiguos enlaces con #horarios, #servicios, #pacientes, etc. se redirigen a la nueva página correspondiente mediante JavaScript.
-- Completar `portalUrl` en el JS con la URL HTTPS oficial del proveedor de resultados cuando se reciba. No almacenar resultados en GitHub Pages.
-- Fotografías ilustrativas; especialidades sujetas a confirmación; estado horario no considera feriados.
+- Inicio: horarios de extracción y accesos a estudios, preparación y resultados.
+- Horarios: extracción y atención general, consulta de horarios especiales.
+- Estudios: 16 áreas de consulta, listado buscable y enlaces específicos de WhatsApp.
+- Antes de venir: preparación, documentación y cobertura.
+- Resultados: consulta directa al laboratorio y enlace oculto para el futuro portal.
+- Nosotros: datos institucionales y dirección técnica.
+- Contacto: ubicación y canales reales.
+
+CSS y JS: `assets/site-v7.css` y `assets/site-v7.js`. El service worker conserva páginas públicas sin conexión; versionar el caché con cada cambio. Los enlaces históricos con fragmentos se redirigen a sus páginas equivalentes. Completar `portalUrl` en el JS únicamente con la URL HTTPS oficial del proveedor. No alojar resultados ni datos de pacientes en Pages.
+La foto es ilustrativa; sustituir por material real autorizado cuando se disponga de él. Confirmar disponibilidad de especialidades con el laboratorio. Los horarios habituales no contemplan feriados.

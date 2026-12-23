@@ -1,7 +1,7 @@
 "use strict";
-const VERSION="madalab-v6.0.0",CACHE=VERSION+"-public";
+const VERSION="madalab-v7.0.0",CACHE=VERSION+"-public";
 const routes=["./","horarios/","estudios/","pacientes/","resultados/","nosotros/","contacto/"];
-const assets=["assets/site-v6.css","assets/site-v6.js","assets/logo.webp","assets/atencion.webp","assets/laboratorio.webp","assets/icon-192.png","assets/icon-512.png","manifest.webmanifest"];
+const assets=["assets/site-v7.css","assets/site-v7.js","assets/logo.webp","assets/laboratorio.webp","assets/icon-192.png","assets/icon-512.png","manifest.webmanifest"];
 const scope=new URL(self.registration.scope),absolute=p=>new URL(p,scope).href;
 const routeMap=new Map();
 for(const route of routes){const canonical=new URL(route,scope);routeMap.set(canonical.pathname,canonical.href);routeMap.set(new URL("index.html",canonical).pathname,canonical.href)}
