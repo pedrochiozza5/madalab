@@ -1,0 +1,5 @@
+---
+import Base from '../../layouts/Base.astro';
+import { areas, lab } from '../../data';
+---
+<Base titulo="Análisis clínicos" descripcion="Áreas de análisis clínicos de MADALAB y consulta de disponibilidad."><section class="w sec dos"><h1>Análisis clínicos</h1><div class="lista">{areas.filter(a=>a.confirmada).map(a=><a href={a.slug+'/'}>{a.nombre}</a>)}<p class="fila">¿No encontrás tu estudio? Consultanos si lo realizamos y en qué modalidad.</p><p><a class="btn" href={lab.whatsapp}>Consultar un estudio</a></p></div></section></Base>

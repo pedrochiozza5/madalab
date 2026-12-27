@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import { areas, lab } from '../../data';
+export const getStaticPaths = () => areas.filter(a=>a.confirmada).map(a=>({params:{slug:a.slug},props:a}));
+const { nombre, texto } = Astro.props;
+---
+<Base titulo={nombre} descripcion={texto}><section class="w sec"><h1>{nombre}</h1><p>{texto}</p><p>La preparación depende de cada estudio.</p><a class="btn" href={lab.whatsapp}>Consultar por WhatsApp</a></section></Base>

@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro';
+import { lab } from '../data';
+const b = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base titulo="Nosotros" descripcion="Quiénes somos y dirección técnica de MADALAB, en Ranchos."><section class="w hero"><div><h1>Quiénes somos</h1><p>MADALAB es un laboratorio de análisis clínicos y microbiológicos de Ranchos, Buenos Aires.</p><h2>Dirección técnica</h2><p>{lab.directora}<br>{lab.matricula}</p></div><figure><img class="foto" src={b+'assets/laboratorio.webp'} alt="Instrumental de laboratorio" width="1000" height="750"><figcaption>Imagen ilustrativa</figcaption></figure></section></Base>

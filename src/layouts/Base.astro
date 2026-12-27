@@ -1,0 +1,25 @@
+---
+import { lab, aviso } from '../data';
+import '../styles.css';
+const { titulo, descripcion } = Astro.props;
+const b = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const url = new URL(Astro.url.pathname, Astro.site);
+const nav = [['nosotros','Nosotros'],['analisis-clinicos','Análisis'],['preparacion','Preparación'],['preguntas-frecuentes','Preguntas'],['contacto','Contacto']];
+const ld = {'@context':'https://schema.org','@type':'DiagnosticLab',name:lab.nombre,telephone:lab.tel,email:lab.correo,url:new URL(b,Astro.site),sameAs:[lab.facebook],address:{'@type':'PostalAddress',streetAddress:lab.direccion,addressLocality:lab.localidad,addressRegion:lab.provincia,postalCode:lab.cp,addressCountry:'AR'}};
+---
+<!doctype html><html lang="es-AR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{titulo} | MADALAB Ranchos</title><meta name="description" content={descripcion}><link rel="canonical" href={url}>
+<meta property="og:title" content={titulo}><meta property="og:description" content={descripcion}><meta property="og:url" content={url}><meta property="og:image" content={new URL(b+'assets/social.jpg',Astro.site)}><meta property="og:locale" content="es_AR">
+<link rel="icon" href={b+'assets/icon-192.png'}><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</head><body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+{aviso && <p class="aviso">{aviso}</p>}
+<header class="w"><a class="marca" href={b}><img src={b+'assets/logo.webp'} alt="" width="44" height="36">MADALAB</a>
+<nav class="escritorio" aria-label="Principal">{nav.map(([h,t])=><a href={b+h+'/'} aria-current={Astro.url.pathname.includes(h)?'page':undefined}>{t}</a>)}</nav>
+<details class="menu"><summary>Menú</summary><nav aria-label="Móvil">{nav.map(([h,t])=><a href={b+h+'/'}>{t}</a>)}</nav></details></header>
+<main id="contenido"><slot /></main>
+<footer><div class="w"><p><strong>{lab.nombre}</strong><br>{lab.direccion}, {lab.localidad}</p><p><a href={'tel:'+lab.tel}>{lab.telefono}</a><br><a href={'mailto:'+lab.correo}>{lab.correo}</a></p><p>{lab.directora}<br>{lab.matricula}<br><a href={b+'privacidad/'}>Privacidad</a></p></div></footer>
+<div class="barra"><a href={b+'contacto/#horarios'}>Horarios</a><a href={lab.whatsapp}>WhatsApp</a></div>
+</body></html>

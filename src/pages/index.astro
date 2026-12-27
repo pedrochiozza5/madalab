@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Horarios from '../layouts/Horarios.astro';
+import { lab, areas } from '../data';
+const b = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base titulo="Laboratorio de análisis clínicos" descripcion="Laboratorio de análisis clínicos y microbiológicos en Ranchos. Horarios de extracción, preparación y contacto.">
+<section class="w hero"><div><h1>Precisión en cada análisis. Cercanía en cada atención.</h1><p>Laboratorio de análisis clínicos y microbiológicos en Ranchos.</p><a class="btn" href="#horarios">Ver horarios</a><a class="btn borde" href={lab.whatsapp}>Consultar por WhatsApp</a></div>
+<figure><img class="foto" src={b+'assets/atencion.webp'} alt="Atención en un laboratorio" width="1000" height="750" fetchpriority="high"><figcaption>Imagen ilustrativa</figcaption></figure></section>
+<section class="w sec dos"><h2>¿Qué necesitás?</h2><nav class="lista" aria-label="Accesos rápidos"><a href="#horarios">Horarios de extracción</a><a href={b+'analisis-clinicos/'}>Análisis clínicos</a><a href={b+'preparacion/'}>Preparación para estudios</a><a href={b+'contacto/'}>Contacto y ubicación</a></nav></section>
+<section class="w sec dos"><h2>Un laboratorio de Ranchos</h2><div><p>Bajo la dirección técnica de la {lab.directora}.</p><p><a href={b+'nosotros/'}>Conocer el laboratorio</a></p></div></section>
+<section class="w sec dos"><h2>Especialidades</h2><div class="lista">{areas.filter(a=>a.confirmada).map(a=><a href={b+'analisis-clinicos/'+a.slug+'/'}>{a.nombre}</a>)}<p class="fila">Para otros estudios, <a href={b+'analisis-clinicos/'}>consultanos la disponibilidad</a>.</p></div></section>
+<Horarios />
+</Base>

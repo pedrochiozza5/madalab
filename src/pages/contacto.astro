@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro';
+import Horarios from '../layouts/Horarios.astro';
+import { lab, atencion } from '../data';
+---
+<Base titulo="Contacto y ubicación" descripcion="Dirección, teléfono, WhatsApp y horarios de MADALAB en Ranchos."><section class="w sec dos"><h1>Contacto</h1><div><p class="fila">{lab.direccion}, {lab.localidad}, {lab.provincia}</p><p class="fila"><a href={'tel:'+lab.tel}>{lab.telefono}</a></p><p class="fila"><a href={'mailto:'+lab.correo}>{lab.correo}</a></p><p class="fila"><a href={lab.facebook}>Facebook</a></p><p><br><a class="btn" href={lab.whatsapp}>WhatsApp</a><a class="btn borde" href={lab.mapa}>Cómo llegar</a></p></div></section><Horarios /><section class="w sec dos"><h2>Atención general</h2><div>{atencion.map(([d,h])=><p class="fila"><strong>{d}</strong>: {h}</p>)}</div></section></Base>
