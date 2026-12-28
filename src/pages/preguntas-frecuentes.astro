@@ -1,5 +1,4 @@
 ---
-import Base from '../layouts/Base.astro';
-import { preguntas } from '../data';
+import LegacyRedirect from '../layouts/LegacyRedirect.astro';
 ---
-<Base titulo="Preguntas frecuentes" descripcion="Turnos, ayuno, documentación, coberturas y resultados."><section class="w sec"><h1>Preguntas frecuentes</h1>{preguntas.map(([p,r])=><details class="fila"><summary>{p}</summary><p>{r}</p></details>)}</section></Base>
+<LegacyRedirect to="pacientes/#dudas" title="Preguntas frecuentes"/>

@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://pedrochiozza5.github.io/madalab/sitemap-index.xml

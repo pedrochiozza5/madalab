@@ -1,0 +1,7 @@
+---
+import { lab, preguntas } from '../data';
+---
+<section class="w dos r" id="dudas">
+  <div><h2>Preguntas frecuentes</h2><p><b>Dirección técnica</b><br>{lab.directora} · {lab.matricula}</p></div>
+  <div>{preguntas.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div>
+</section>

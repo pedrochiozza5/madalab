@@ -1,7 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { areas, lab } from '../../data';
-export const getStaticPaths = () => areas.filter(a=>a.confirmada).map(a=>({params:{slug:a.slug},props:a}));
-const { nombre, texto } = Astro.props;
+import { path } from '../../paths';
+export function getStaticPaths() {
+  return areas.filter(a=>a.confirmada).map(a=>({params:{slug:a.slug},props:{area:a}}));
+}
+const {area} = Astro.props;
 ---
-<Base titulo={nombre} descripcion={texto}><section class="w sec"><h1>{nombre}</h1><p>{texto}</p><p>La preparación depende de cada estudio.</p><a class="btn" href={lab.whatsapp}>Consultar por WhatsApp</a></section></Base>
+<Base t={area.nombre} d={area.texto}>
+  <header class="cab"><div class="w"><h1>{area.nombre}</h1><p>{area.texto}</p></div></header>
+  <section class="w"><p>Consulte con el laboratorio la disponibilidad, preparación y modalidad de realización del análisis solicitado.</p><br>
+    <div class="acc"><a class="btn p" href={lab.whatsapp+'?text='+encodeURIComponent('Hola, quisiera consultar por '+area.nombre+'.')}>Consultar por WhatsApp</a><a class="btn" href={path('estudios/')}>Ver otros estudios</a></div>
+  </section>
+</Base>

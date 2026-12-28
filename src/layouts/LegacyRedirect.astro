@@ -1,0 +1,19 @@
+---
+import { path } from '../paths';
+interface Props { to: string; title: string }
+const { to, title } = Astro.props;
+const url = path(to);
+const canonical = new URL(url, Astro.site ?? Astro.url);
+---
+<!doctype html>
+<html lang="es-AR">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta http-equiv="refresh" content={`0; url=${url}`}>
+ <meta name="robots" content="noindex,follow">
+ <link rel="canonical" href={canonical.href}>
+ <title>{title} | MADALAB</title>
+</head>
+<body><main><p>La información se encuentra en una nueva página de Madalab.</p><a href={url}>Continuar a {title}</a></main></body>
+</html>

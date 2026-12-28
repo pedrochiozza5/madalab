@@ -1,14 +1,10 @@
 ---
+import { path } from "../paths";
 import Base from '../layouts/Base.astro';
-import Horarios from '../layouts/Horarios.astro';
-import { lab, areas } from '../data';
-const b = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+import Estado from '../components/Estado.astro';
+import Pasos from '../components/Pasos.astro';
 ---
-<Base titulo="Laboratorio de análisis clínicos" descripcion="Laboratorio de análisis clínicos y microbiológicos en Ranchos. Horarios de extracción, preparación y contacto.">
-<section class="w hero"><div><h1>Precisión en cada análisis. Cercanía en cada atención.</h1><p>Laboratorio de análisis clínicos y microbiológicos en Ranchos.</p><a class="btn" href="#horarios">Ver horarios</a><a class="btn borde" href={lab.whatsapp}>Consultar por WhatsApp</a></div>
-<figure><img class="foto" src={b+'assets/atencion.webp'} alt="Atención en un laboratorio" width="1000" height="750" fetchpriority="high"><figcaption>Imagen ilustrativa</figcaption></figure></section>
-<section class="w sec dos"><h2>¿Qué necesitás?</h2><nav class="lista" aria-label="Accesos rápidos"><a href="#horarios">Horarios de extracción</a><a href={b+'analisis-clinicos/'}>Análisis clínicos</a><a href={b+'preparacion/'}>Preparación para estudios</a><a href={b+'contacto/'}>Contacto y ubicación</a></nav></section>
-<section class="w sec dos"><h2>Un laboratorio de Ranchos</h2><div><p>Bajo la dirección técnica de la {lab.directora}.</p><p><a href={b+'nosotros/'}>Conocer el laboratorio</a></p></div></section>
-<section class="w sec dos"><h2>Especialidades</h2><div class="lista">{areas.filter(a=>a.confirmada).map(a=><a href={b+'analisis-clinicos/'+a.slug+'/'}>{a.nombre}</a>)}<p class="fila">Para otros estudios, <a href={b+'analisis-clinicos/'}>consultanos la disponibilidad</a>.</p></div></section>
-<Horarios />
+<Base t="Laboratorio de análisis clínicos" d="Análisis clínicos y microbiológicos en Ranchos.">
+<header class="hero"><div class="fondo"></div><div class="w"><div><h1><span><i>Precisión en cada análisis.</i></span><span><i>Cercanía en cada atención.</i></span></h1><p class="l">Laboratorio de análisis clínicos y microbiológicos en Ranchos.</p><div class="acc"><a class="btn p" href={path('pacientes/')}>Realizar una consulta</a><a class="btn" href={path('contacto/')}>Cómo llegar</a></div></div><Estado/></div></header>
+<section class="w r"><h2>¿En qué podemos ayudarle?</h2><nav class="indice" aria-label="Secciones"><a href={path('estudios/')}><b>Estudios</b><span>Busque un área y consulte disponibilidad.</span><em>→</em></a><a href={path('pacientes/')}><b>Pacientes</b><span>Prepare su visita y envíe su consulta.</span><em>→</em></a><a href={path('horarios/')}><b>Horarios</b><span>Extracciones y atención general.</span><em>→</em></a><a href={path('nosotros/')}><b>Quiénes somos</b><span>El laboratorio y su dirección técnica.</span><em>→</em></a></nav></section><Pasos/>
 </Base>

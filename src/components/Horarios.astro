@@ -1,0 +1,16 @@
+---
+import { path } from '../paths';
+import { extracciones, atencion } from '../data';
+---
+<section class="w dos r" id="horarios">
+  <div>
+    <h2>Horarios habituales</h2>
+    <h3>Extracciones</h3>
+    <div class="h">{extracciones.map(([dia,hora],i)=><div data-d={['12345','6'][i]}><span>{dia}</span><span>{hora}</span></div>)}</div>
+    <br>
+    <h3>Atención general</h3>
+    <div class="h">{atencion.map(([dia,hora],i)=><div data-d={['12345','6','0'][i]}><span>{dia}</span><span>{hora}</span></div>)}</div>
+    <p><small>En feriados pueden variar.</small></p>
+  </div>
+  <figure><img class="foto" loading="lazy" src={path('assets/atencion.webp')} alt="Atención en laboratorio" width="640" height="480"><figcaption><small>Imagen ilustrativa</small></figcaption></figure>
+</section>

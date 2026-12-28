@@ -1,0 +1,14 @@
+---
+import { lab } from '../data';
+---
+<section class="w r" id="ubicacion">
+  <h2>{lab.direccion}, {lab.localidad}</h2>
+  <iframe loading="lazy" title="Mapa de MADALAB" src="https://maps.google.com/maps?q=San%20Mart%C3%ADn%203237%2C%20Ranchos%2C%20Buenos%20Aires&z=16&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <br><br>
+  <div class="acc">
+    <a class="btn p" href="https://www.google.com/maps/dir/?api=1&destination=San+Mart%C3%ADn+3237%2C+Ranchos%2C+Buenos+Aires">Cómo llegar</a>
+    <a class="btn" href={`tel:${lab.tel}`}>{lab.telefono}</a>
+    <a class="btn" href={`mailto:${lab.correo}`}>Correo</a>
+    <a class="btn" href={lab.facebook}>Facebook</a>
+  </div>
+</section>

@@ -1,0 +1,19 @@
+---
+import { path } from '../paths';
+import { lab } from '../data';
+---
+<section class="w r" id="nosotros">
+  <div class="dos">
+    <div>
+      <p class="big lead">Un laboratorio de análisis clínicos y microbiológicos de Ranchos.</p>
+      <p>En MADALAB buscamos que cada paciente sepa qué esperar: cómo prepararse, cuándo venir y a quién consultar.</p>
+      <div class="firma"><b>{lab.directora}</b><span>Directora técnica · {lab.matricula}</span></div>
+    </div>
+    <figure class="marco"><img src={path('assets/logo.webp')} alt="Logo de MADALAB" loading="lazy" width="500" height="409"></figure>
+  </div>
+  <ul class="valores">
+    <li><h3>Precisión</h3><p>Cada estudio tiene su preparación. Confirmarla antes ayuda a que la muestra sea adecuada.</p></li>
+    <li><h3>Cercanía</h3><p>Atención en Ranchos, con consulta directa por teléfono o WhatsApp.</p></li>
+    <li><h3>Claridad</h3><p>Horarios, requisitos e información de contacto a la vista.</p></li>
+  </ul>
+</section>

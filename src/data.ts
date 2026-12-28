@@ -26,6 +26,16 @@ export const preguntas = [
   ['¿Necesito sacar turno para la extracción?','Se atiende por orden de llegada. Si tu estudio requiere un horario específico, consultanos antes.'],
   ['¿Necesito ayuno?','Depende del análisis indicado. Confirmá la preparación y el horario con el laboratorio antes de venir.'],
   ['¿Qué documentación tengo que llevar?','Consultá si necesitás orden médica, identificación, credencial o autorización.'],
-  ['¿Trabajan con obras sociales y prepagas?','Atendemos obras sociales, prepagas y particulares. Confirmá tu cobertura y los requisitos antes de venir.'],
+  ['¿Trabajan con obras sociales y prepagas?','Consultá previamente si tu obra social o prepaga tiene cobertura y qué requisitos se necesitan.'],
   ['¿Cómo recibo mis resultados?','Consultá con el laboratorio el plazo y la modalidad de entrega.'],
 ];
+
+// Áreas de consulta orientativas. No constituyen una lista de prestaciones confirmadas.
+export const areasConsulta = [
+  'Química clínica', 'Hematología y hemostasia', 'Endocrinología y metabolismo',
+  'Proteínas', 'Microbiología', 'Virología e inmunoserología', 'Autoinmunidad y alergias',
+  'Infectología molecular', 'Andrología', 'Citología', 'Filiaciones', 'Histocompatibilidad',
+  'Medicina genómica', 'Oncohematología', 'Pesquisa neonatal', 'Toxicología y monitoreo de medicamentos'
+];
+export const consultas = ['Conocer la preparación', 'Consultar un estudio', 'Preguntar por mis resultados'];
+export const coberturas = ['Obra social', 'Prepaga', 'Particular'];

@@ -1,27 +1,28 @@
-# MADALAB
-`npm install` · `npm run dev` · `npm run check` · `npm run build` (salida en `dist/`). Requiere Node 22 o superior.
+# MADALAB PRO
 
-## Cambiar contenidos
-Todo está en `src/data.ts`: datos, horarios, aviso de feriados, áreas (`confirmada: true` las publica) y preguntas.
-Las fotos están en `public/assets/`.
+Sitio institucional multipágina de Madalab, desarrollado con Astro, TypeScript y fuentes locales.
 
-## Publicar
-- GitHub Pages: subir a `main` y elegir Settings > Pages > Source: GitHub Actions.
-- Cloudflare Pages: comando `npm run build`, carpeta `dist`, variables `SITE_URL` y `BASE_PATH=/`; actualizar `public/robots.txt`.
-  `public/_headers` solo funciona en Cloudflare.
+## Desarrollo
+Requiere Node.js 24.
+```bash
+npm ci
+npm run dev
+npm run check
+npm run build
+npm run preview
+```
 
-## Pruebas
-`astro check`: 0 errores. Build: 9 páginas. Enlaces y archivos internos: sin roturas.
-Sin probar: Lighthouse, navegadores y celulares reales, lector de pantalla, contraste con herramienta.
+## Despliegue
+GitHub Pages publica automáticamente desde main con GitHub Actions y Node.js 24.
+La base predeterminada es /madalab. Para otro dominio configure SITE_URL y BASE_PATH=/.
+Para Hostinger, compile con esas variables y suba el contenido de dist/ a public_html.
 
-## Pendiente de confirmar (dirección técnica)
-- Áreas que se realizan (hoy solo Microbiología).
-- Indicaciones de preparación y respuestas frecuentes.
-- Obras sociales y prepagas, plazo y modalidad de resultados, portal de pacientes.
-- Horario de atención general y feriados.
-- Fotos reales del laboratorio y del equipo.
-- Filosofía de atención y compromiso con el paciente, en palabras del laboratorio.
+## Contenidos
+Los datos institucionales, horarios, preguntas y áreas de consulta se editan en src/data.ts.
+Las áreas de consulta son orientativas: no constituyen prestaciones confirmadas.
+Confirmar con dirección técnica las áreas, cobertura, horarios generales, feriados e indicaciones antes de publicar cambios de contenido.
+Las consultas se arman localmente y sólo se envían si el paciente confirma en WhatsApp; no se almacenan datos clínicos.
 
-## No incluido
-Panel de administración, Tailwind (se usó CSS propio), Lucide, buscador y animaciones de aparición.
-La versión anterior tenía instalación como app (`sw.js`); no se conservó.
+## Compatibilidad
+Se conservan enlaces a rutas de la versión previa, con redirecciones a las secciones vigentes.
+SEO: canonicals, Open Graph, Twitter Card, JSON-LD, sitemap y robots.

@@ -1,0 +1,18 @@
+---
+import { areasConsulta, lab } from '../data';
+import { path } from '../paths';
+---
+<section class="osc" id="estudios">
+  <div class="w r">
+    <h2>Consultar especialidades</h2>
+    <p>Seleccione un área para consultar disponibilidad y modalidad de realización. Este listado es orientativo y no implica que todos los estudios se realicen en el laboratorio.</p>
+    <br>
+    <label for="b">Buscar especialidad</label>
+    <input type="search" id="b" placeholder="Ej.: hematología">
+    <div class="chips" id="areas">
+      {areasConsulta.map(a => <a href={lab.whatsapp + '?text=' + encodeURIComponent('Hola, quisiera consultar por ' + a + '.')}>{a}</a>)}
+    </div>
+    <p id="nada" hidden role="status">No está en la lista. <a href={lab.whatsapp}>Consúltenos por WhatsApp</a>.</p>
+    <p style="margin-top:1.5rem"><a href={path('analisis-clinicos/microbiologia/')}>Conocer el área de Microbiología</a></p>
+  </div>
+</section>

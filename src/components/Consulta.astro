@@ -1,0 +1,24 @@
+---
+import { lab, consultas, coberturas } from '../data';
+const initial = 'Hola MADALAB, quisiera conocer la preparación. Cobertura: obra social.';
+---
+<section class="w r" id="visita">
+  <h2>Consultas por WhatsApp</h2>
+  <form class="armar dos" id="f">
+    <div>
+      <fieldset><legend>¿Qué necesita?</legend><div class="op" id="q">
+        {consultas.map((t,i)=><label><input type="radio" name="q" value={t} checked={i===0}><span>{t}</span></label>)}
+      </div></fieldset>
+      <fieldset><legend>¿Cómo se atiende?</legend><div class="op" id="c">
+        {coberturas.map((t,i)=><label><input type="radio" name="c" value={t} checked={i===0}><span>{t}</span></label>)}
+      </div></fieldset>
+    </div>
+    <div>
+      <p><b>Su mensaje</b></p>
+      <p class="msg" id="m" aria-live="polite">{initial}</p>
+      <a class="btn p" id="env" href={lab.whatsapp+'?text='+encodeURIComponent(initial)} data-whatsapp={lab.whatsapp}>Enviar por WhatsApp</a>
+      <p><small>El mensaje se envía solo si usted lo confirma. Este sitio no lo guarda.</small></p>
+      <noscript><p><small>Puede consultar directamente por WhatsApp.</small></p></noscript>
+    </div>
+  </form>
+</section>
