@@ -1,4 +1,4 @@
-# MADALAB PRO · Web institucional 2.1
+# MADALAB PRO · Web institucional 2.2
 
 Sitio multipágina de Madalab, con Astro, TypeScript y fuentes locales.
 No es un portal de pacientes, no guarda datos clínicos ni ofrece autenticación. El sistema oficial y el panel administrativo se integrarán más adelante.
@@ -31,6 +31,7 @@ En Hostinger, compile con esas variables y suba dist/ a public_html.
 - Sólo incluir especialidades, coberturas, excepciones e indicaciones aprobadas por la dirección técnica.
 - Las áreas de consulta orientativas no son prestaciones confirmadas.
 - Reemplazar fotografías ilustrativas en `public/assets/` por imágenes reales autorizadas cuando estén disponibles.
+- La fotografía editorial de portada es generada e ilustrativa; no representa al equipo ni a las instalaciones reales.
 
 La web no almacena consultas ni integra analítica. El mapa carga desde Google; WhatsApp, Facebook y el mapa son servicios externos. Las consultas se preparan localmente y se confirman en WhatsApp.
 La consulta de resultados es un acceso de contacto, no un portal.

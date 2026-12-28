@@ -4,10 +4,12 @@ interface Props { compacto?: boolean; mostrarTabla?: boolean }
 const {compacto = false, mostrarTabla = true} = Astro.props;
 const inicial = horariosExtraccion[0];
 ---
-<aside class:list={['estado',{'estado-compacto':compacto}]} id="estado" data-schedule={JSON.stringify(horariosExtraccion)} data-exceptions={JSON.stringify(excepciones)}>
-  <div class="estado-head"><span class="dot" aria-hidden="true"></span><p id="e1">Horario habitual de extracciones</p></div>
-  <p class="estado-time" id="e2">{horaVisible(inicial.inicio)} a {horaVisible(inicial.fin)} hs</p>
-  <p class="estado-info" id="e3">Por orden de llegada.</p>
+<aside class:list={['estado',{'estado-compacto':compacto, 'estado-con-tabla':mostrarTabla}]} id="estado" data-schedule={JSON.stringify(horariosExtraccion)} data-exceptions={JSON.stringify(excepciones)}>
+  <div class="estado-main">
+    <div class="estado-head"><span class="dot" aria-hidden="true"></span><p id="e1">Horario habitual de extracciones</p></div>
+    <p class="estado-time" id="e2">{horaVisible(inicial.inicio)} a {horaVisible(inicial.fin)} hs</p>
+    <p class="estado-info" id="e3">Por orden de llegada.</p>
+  </div>
   {mostrarTabla && <div class="estado-table" aria-label="Horarios habituales">
     {horariosExtraccion.map(h=><div><span>{h.etiqueta}</span><strong>{horaVisible(h.inicio)}–{horaVisible(h.fin)} hs</strong></div>)}
   </div>}

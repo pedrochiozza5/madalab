@@ -2,18 +2,24 @@
 import { path } from '../paths';
 import { lab, wa } from '../data';
 ---
-<section class="w section about-section">
-  <figure class="about-photo"><img src={path('assets/atencion.webp')} alt="Consulta entre una profesional de salud y una persona" loading="lazy" width="1000" height="750"><figcaption>Imagen ilustrativa</figcaption></figure>
+<section class="w section about-section editor-about">
+  <figure class="about-photo">
+    <img src={path('assets/laboratorio.webp')} alt="Escena ilustrativa de la preparación de muestras en un laboratorio" loading="lazy" width="1000" height="750">
+    <figcaption>Imagen ilustrativa</figcaption>
+  </figure>
   <div class="about-copy">
-    <h2>Un laboratorio de Ranchos</h2>
-    <p>En MADALAB realizamos análisis clínicos y microbiológicos. Buscamos que cada persona sepa cómo prepararse, cuándo venir y a quién consultar.</p>
-    <div class="signature"><strong>{lab.directora}</strong><span>Directora técnica · {lab.matricula}</span></div>
+    <h2>Atención de cerca, en Ranchos.</h2>
+    <p>En MADALAB realizamos análisis clínicos y microbiológicos. Buscamos que cada persona pueda conocer los requisitos de su estudio, cuándo venir y cómo comunicarse con el laboratorio.</p>
+    <div class="signature"><span>Dirección técnica</span><strong>{lab.directora}</strong><span>{lab.matricula}</span></div>
     <a class="btn p" href={wa('Hola MADALAB, quisiera realizar una consulta.')}>Escribinos ↗</a>
   </div>
 </section>
 <section class="about-brand">
   <div class="w about-brand-inner">
-    <div class="logo-frame"><img src={path('assets/logo.webp')} alt="Símbolo institucional de MADALAB" width="500" height="409" loading="lazy"></div>
-    <div><h2>Precisión y claridad</h2><p>Cada estudio puede requerir una preparación diferente. Por eso es importante confirmar las indicaciones y los horarios adecuados antes de llegar.</p><p>Podés comunicarte directamente con el laboratorio para resolver tus dudas.</p></div>
+    <figure class="about-photo about-detail-photo">
+      <img src={path('assets/atencion.webp')} alt="Escena ilustrativa de una consulta en un entorno de salud" width="1000" height="750" loading="lazy">
+      <figcaption>Imagen ilustrativa</figcaption>
+    </figure>
+    <div><h2>Antes de tu análisis</h2><p>Consultá las indicaciones y los horarios que corresponden a tu estudio antes de acercarte. Estamos en {lab.direccion}, {lab.localidad}.</p><a class="text-link" href={path('pacientes/')}>Información para tu visita →</a></div>
   </div>
 </section>
