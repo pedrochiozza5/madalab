@@ -22,6 +22,7 @@ const active = (route: string) => Astro.url.pathname.startsWith(path(route)) ||
 const ld = {
   '@context': 'https://schema.org', '@type': 'DiagnosticLab', name: lab.nombre,
   description: 'Laboratorio de análisis clínicos y microbiológicos en Ranchos, Buenos Aires.',
+  slogan: 'Detrás de cada resultado hay una persona',
   telephone: lab.tel, email: lab.correo, url: new URL(path(), origin).href,
   image: image.href, logo: new URL(path('assets/logo.webp'), origin).href,
   sameAs: [lab.facebook],
