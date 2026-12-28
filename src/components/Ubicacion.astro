@@ -1,14 +1,18 @@
 ---
-import { lab } from '../data';
+import { lab, wa } from '../data';
 ---
-<section class="w r" id="ubicacion">
-  <h2>{lab.direccion}, {lab.localidad}</h2>
-  <iframe loading="lazy" title="Mapa de MADALAB" src="https://maps.google.com/maps?q=San%20Mart%C3%ADn%203237%2C%20Ranchos%2C%20Buenos%20Aires&z=16&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>
-  <br><br>
-  <div class="acc">
-    <a class="btn p" href="https://www.google.com/maps/dir/?api=1&destination=San+Mart%C3%ADn+3237%2C+Ranchos%2C+Buenos+Aires">Cómo llegar</a>
-    <a class="btn" href={`tel:${lab.tel}`}>{lab.telefono}</a>
-    <a class="btn" href={`mailto:${lab.correo}`}>Correo</a>
-    <a class="btn" href={lab.facebook}>Facebook</a>
+<section class="w section contact-layout" id="ubicacion">
+  <div class="contact-details">
+    <div class="section-intro"><h2>Dónde encontrarnos</h2></div>
+    <address><strong>{lab.direccion}</strong><span>{lab.localidad}, {lab.provincia}</span></address>
+    <a class="btn p" href={lab.indicacionesMapa}>Cómo llegar ↗</a>
+    <dl class="contact-list">
+      <div><dt>WhatsApp</dt><dd><a href={wa('Hola MADALAB, quisiera realizar una consulta.')}>Escribinos ↗</a></dd></div>
+      <div><dt>Teléfono</dt><dd><a href={`tel:${lab.tel}`}>{lab.telefono}</a></dd></div>
+      <div><dt>Correo</dt><dd><a href={`mailto:${lab.correo}`}>{lab.correo}</a></dd></div>
+      <div><dt>Facebook</dt><dd><a href={lab.facebook}>Laboratorio MADALAB ↗</a></dd></div>
+    </dl>
+    <p class="note">Consultá los horarios de atención antes de acercarte.</p>
   </div>
+  <div class="map-frame"><iframe loading="lazy" title="Mapa de MADALAB en San Martín 3237, Ranchos" src="https://maps.google.com/maps?q=San%20Mart%C3%ADn%203237%2C%20Ranchos%2C%20Buenos%20Aires&z=16&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe><a href={lab.mapa}>Abrir mapa en Google Maps ↗</a></div>
 </section>

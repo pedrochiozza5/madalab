@@ -1,19 +1,19 @@
 ---
 import { path } from '../paths';
-import { lab } from '../data';
+import { lab, wa } from '../data';
 ---
-<section class="w r" id="nosotros">
-  <div class="dos">
-    <div>
-      <p class="big lead">Un laboratorio de análisis clínicos y microbiológicos de Ranchos.</p>
-      <p>En MADALAB buscamos que cada paciente sepa qué esperar: cómo prepararse, cuándo venir y a quién consultar.</p>
-      <div class="firma"><b>{lab.directora}</b><span>Directora técnica · {lab.matricula}</span></div>
-    </div>
-    <figure class="marco"><img src={path('assets/logo.webp')} alt="Logo de MADALAB" loading="lazy" width="500" height="409"></figure>
+<section class="w section about-section">
+  <figure class="about-photo"><img src={path('assets/atencion.webp')} alt="Consulta entre una profesional de salud y una persona" loading="lazy" width="1000" height="750"><figcaption>Imagen ilustrativa</figcaption></figure>
+  <div class="about-copy">
+    <h2>Un laboratorio de Ranchos</h2>
+    <p>En MADALAB realizamos análisis clínicos y microbiológicos. Buscamos que cada persona sepa cómo prepararse, cuándo venir y a quién consultar.</p>
+    <div class="signature"><strong>{lab.directora}</strong><span>Directora técnica · {lab.matricula}</span></div>
+    <a class="btn p" href={wa('Hola MADALAB, quisiera realizar una consulta.')}>Escribinos ↗</a>
   </div>
-  <ul class="valores">
-    <li><h3>Precisión</h3><p>Cada estudio tiene su preparación. Confirmarla antes ayuda a que la muestra sea adecuada.</p></li>
-    <li><h3>Cercanía</h3><p>Atención en Ranchos, con consulta directa por teléfono o WhatsApp.</p></li>
-    <li><h3>Claridad</h3><p>Horarios, requisitos e información de contacto a la vista.</p></li>
-  </ul>
+</section>
+<section class="about-brand">
+  <div class="w about-brand-inner">
+    <div class="logo-frame"><img src={path('assets/logo.webp')} alt="Símbolo institucional de MADALAB" width="500" height="409" loading="lazy"></div>
+    <div><h2>Precisión y claridad</h2><p>Cada estudio puede requerir una preparación diferente. Por eso es importante confirmar las indicaciones y los horarios adecuados antes de llegar.</p><p>Podés comunicarte directamente con el laboratorio para resolver tus dudas.</p></div>
+  </div>
 </section>

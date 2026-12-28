@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHeading from '../components/PageHeading.astro';
 import { path } from '../paths';
 ---
 <Base t="Página no encontrada" d="No se encontró la página solicitada." noindex>
-  <header class="cab"><div class="w"><h1>Página no encontrada</h1><p>Es posible que el enlace haya cambiado.</p></div></header>
-  <section class="w"><a class="btn p" href={path()}>Volver al inicio</a></section>
+ <PageHeading titulo="Página no encontrada" descripcion="Es posible que el enlace haya cambiado."/>
+ <section class="w section"><a class="btn p" href={path()}>Volver al inicio</a></section>
 </Base>

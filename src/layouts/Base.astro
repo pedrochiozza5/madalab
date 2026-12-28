@@ -4,7 +4,7 @@ import '@fontsource/source-sans-3/600.css';
 import '@fontsource/source-sans-3/700.css';
 import '@fontsource/source-serif-4/600.css';
 import '../styles.css';
-import { lab, aviso } from '../data';
+import { lab, aviso, wa } from '../data';
 import { path } from '../paths';
 
 interface Props { t: string; d: string; noindex?: boolean; canonical?: string }
@@ -14,12 +14,16 @@ const url = new URL(canonical || Astro.url.pathname, origin);
 const title = `${t} | MADALAB Ranchos`;
 const image = new URL(path('assets/social.jpg'), origin);
 const links = [
-  ['nosotros/', 'Quiénes somos'], ['estudios/', 'Estudios'],
-  ['pacientes/', 'Pacientes'], ['horarios/', 'Horarios'], ['contacto/', 'Contacto'],
+  ['estudios/', 'Estudios'], ['horarios/', 'Horarios'], ['pacientes/', 'Antes de venir'],
+  ['nosotros/', 'Nosotros'], ['contacto/', 'Contacto'],
 ];
+const active = (route: string) => Astro.url.pathname.startsWith(path(route)) ||
+  (route === 'estudios/' && Astro.url.pathname.includes('/analisis-clinicos/'));
 const ld = {
   '@context': 'https://schema.org', '@type': 'DiagnosticLab', name: lab.nombre,
-  telephone: lab.tel, email: lab.correo, url: new URL(path(), origin).href, image: image.href,
+  description: 'Laboratorio de análisis clínicos y microbiológicos en Ranchos, Buenos Aires.',
+  telephone: lab.tel, email: lab.correo, url: new URL(path(), origin).href,
+  image: image.href, logo: new URL(path('assets/logo.webp'), origin).href,
   sameAs: [lab.facebook],
   address: {'@type':'PostalAddress', streetAddress: lab.direccion, addressLocality:lab.localidad,
     addressRegion:lab.provincia, postalCode:lab.cp, addressCountry:'AR'}
@@ -30,6 +34,7 @@ const ld = {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f9f8f4">
   <title>{title}</title>
   <meta name="description" content={d}>
   <link rel="canonical" href={url.href}>
@@ -41,6 +46,7 @@ const ld = {
   <meta property="og:url" content={url.href}>
   <meta property="og:locale" content="es_AR">
   <meta property="og:image" content={image.href}>
+  <meta property="og:image:alt" content="MADALAB, laboratorio de análisis clínicos">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content={title}>
   <meta name="twitter:description" content={d}>
@@ -48,30 +54,51 @@ const ld = {
   <link rel="icon" href={path('assets/icon-192.png')}>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
 </head>
-<body style={`--lab-hero-image: url("${path('assets/laboratorio.webp')}")`}>
+<body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
-  <div id="avance" aria-hidden="true"></div>
-  <nav class="site-nav" aria-label="Principal">
-    <a class="m" href={path()}><img src={path('assets/logo.webp')} alt="" width="38" height="32">MADALAB</a>
-    <button id="menu" type="button" aria-expanded="false" aria-controls="nav-links">Menú</button>
-    <div id="nav-links" class="nav-links">
-      {links.map(([route, name]) => <a href={path(route)} aria-current={Astro.url.pathname.startsWith(path(route))?'page':undefined}>{name}</a>)}
+  <header class="site-header">
+    <nav class="site-nav w" aria-label="Principal">
+      <a class="m" href={path()} aria-label="Madalab, inicio">
+        <img src={path('assets/logo.webp')} alt="" width="42" height="35">
+        <span><strong>MADALAB</strong><small>Laboratorio de análisis clínicos</small></span>
+      </a>
+      <button id="menu" type="button" aria-expanded="false" aria-controls="nav-links"><span>Menú</span><span class="menu-symbol" aria-hidden="true"></span></button>
+      <div id="nav-links" class="nav-links">
+        {links.map(([route, name]) => <a href={path(route)} aria-current={active(route)?'page':undefined}>{name}</a>)}
+        <a class="nav-cta" href={wa('Hola MADALAB, quisiera realizar una consulta.')}>WhatsApp <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+    {aviso && <div class="aviso"><div class="w" role="status">{aviso}</div></div>}
+  </header>
+  <main id="contenido"><slot/></main>
+  <footer class="site-footer">
+    <div class="w footer-grid">
+      <div>
+        <a class="footer-brand" href={path()}><img src={path('assets/logo.webp')} alt="" width="45" height="37"><span>MADALAB</span></a>
+        <p>Laboratorio de análisis clínicos y microbiológicos en Ranchos.</p>
+        <p>{lab.directora}<br>{lab.matricula}</p>
+      </div>
+      <div>
+        <h2>Visitanos</h2>
+        <address>{lab.direccion}<br>{lab.localidad}, {lab.provincia}</address>
+        <a href={lab.indicacionesMapa}>Cómo llegar ↗</a>
+        <a href={`tel:${lab.tel}`}>{lab.telefono}</a>
+        <a href={`mailto:${lab.correo}`}>{lab.correo}</a>
+      </div>
+      <div>
+        <h2>Información útil</h2>
+        <a href={path('horarios/')}>Horarios</a>
+        <a href={path('estudios/')}>Estudios</a>
+        <a href={path('pacientes/')}>Antes de venir</a>
+        <a href={path('resultados/')}>Consultar resultados</a>
+      </div>
     </div>
-  </nav>
-  <main id="contenido">
-    {aviso && <div class="aviso" role="status">{aviso}</div>}
-    <slot/>
-  </main>
-  <footer>
-    <div class="w">
-      <p class="big">MADALAB</p>
-      <p>Laboratorio de análisis clínicos · {lab.localidad}, {lab.provincia}<br>{lab.directora} · {lab.matricula}</p>
-      <p><a href={`tel:${lab.tel}`}>{lab.telefono}</a> · <a href={`mailto:${lab.correo}`}>{lab.correo}</a></p>
-      <p><a href={path('resultados/')}>Resultados</a> · <a href={path('privacidad/')}>Privacidad</a></p>
-      <p><small>Este sitio no reemplaza la indicación de su profesional de salud.</small></p>
+    <div class="w footer-bottom">
+      <small>La información de este sitio no reemplaza la indicación de tu profesional de salud.</small>
+      <a href={path('privacidad/')}>Privacidad</a>
     </div>
   </footer>
-  <div class="bar"><a href={`tel:${lab.tel}`}>Llamar</a><a href={lab.whatsapp}>WhatsApp</a><a href={path('contacto/')}>Mapa</a></div>
+  <div class="bar" aria-label="Accesos de contacto"><a href={`tel:${lab.tel}`}>Llamar</a><a href={wa('Hola MADALAB, quisiera realizar una consulta.')}>WhatsApp</a><a href={lab.indicacionesMapa}>Cómo llegar</a></div>
   <script is:inline src={path('app.js')} defer></script>
 </body>
 </html>

@@ -1,3 +1,12 @@
 ---
+import { wa } from '../data';
 ---
-<section class="w r"><h2>Su visita al laboratorio</h2><ol class="pasos"><li><h3>Consulta previa</h3><p>Confirme la preparación y la documentación que requiere su estudio.</p></li><li><h3>Llegada</h3><p>Las extracciones son por orden de llegada.</p></li><li><h3>Extracción</h3><p>Concurra con lo indicado. Informe la medicación que toma y no la suspenda por su cuenta.</p></li><li><h3>Resultados</h3><p>Consulte el plazo y la modalidad de entrega.</p></li></ol></section>
+<section class="prep-panel" id="preparacion">
+  <div class="section-intro"><h2>Antes de tu extracción</h2><p>Confirmá las indicaciones específicas de tu estudio con el laboratorio.</p></div>
+  <div class="prep-grid">
+    <article><h3>Preparación y horario</h3><p>Consultá si necesitás ayuno, un horario determinado u otra preparación.</p></article>
+    <article><h3>Documentación</h3><p>Verificá si corresponde llevar orden médica, identificación, credencial o autorización.</p></article>
+    <article><h3>Medicación</h3><p>Informá qué medicación tomás y no la suspendas sin indicación de tu profesional de salud.</p></article>
+  </div>
+  <a class="btn" href={wa('Hola MADALAB, quisiera confirmar la preparación para mi estudio.')}>Consultar preparación <span aria-hidden="true">↗</span></a>
+</section>

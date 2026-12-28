@@ -1,8 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHeading from '../components/PageHeading.astro';
 import Ubicacion from '../components/Ubicacion.astro';
+import {path} from '../paths';
 ---
-<Base t="Contacto" d="San Martín 3237, Ranchos, Buenos Aires.">
-<header class="cab"><div class="w"><h1>Contacto</h1><p>San Martín 3237, Ranchos, Buenos Aires.</p></div></header>
-<Ubicacion/>
+<Base t="Contacto" d="Madalab: San Martín 3237, Ranchos, Buenos Aires. Teléfono, WhatsApp y ubicación.">
+ <PageHeading titulo="Contacto" descripcion="Estamos en Ranchos. Elegí la forma de comunicarte que te resulte más cómoda."><a class="btn" href={path('horarios/')}>Ver horarios →</a></PageHeading>
+ <Ubicacion/>
 </Base>

@@ -1,12 +1,11 @@
 ---
-import { path } from "../paths";
 import Base from '../layouts/Base.astro';
+import PageHeading from '../components/PageHeading.astro';
 import Consulta from '../components/Consulta.astro';
 import Pasos from '../components/Pasos.astro';
 import Dudas from '../components/Dudas.astro';
 ---
-<Base t="Pacientes" d="Todo lo que conviene saber antes de su visita.">
-<header class="cab"><div class="w"><h1>Pacientes</h1><p>Todo lo que conviene saber antes de su visita.</p></div></header>
-<Consulta/><Pasos/><Dudas/>
-<section class="w"><h2>Resultados</h2><p>Consulte la modalidad y el plazo de entrega de sus análisis.</p><p><a class="btn" href={path('resultados/')}>Consultar resultados</a></p></section>
+<Base t="Antes de venir" d="Información general para preparar tu visita al laboratorio Madalab. Consultá indicaciones, documentación y cobertura.">
+ <PageHeading titulo="Antes de venir" descripcion="La preparación depende de cada estudio. Organizá tu visita con la información correcta."/>
+ <div class="w info-stack"><Pasos/><Dudas/><Consulta/></div>
 </Base>

@@ -1,16 +1,19 @@
 ---
 import { path } from '../paths';
-import { extracciones, atencion } from '../data';
+import { horariosExtraccion, horaVisible, atencion, wa } from '../data';
 ---
-<section class="w dos r" id="horarios">
-  <div>
-    <h2>Horarios habituales</h2>
-    <h3>Extracciones</h3>
-    <div class="h">{extracciones.map(([dia,hora],i)=><div data-d={['12345','6'][i]}><span>{dia}</span><span>{hora}</span></div>)}</div>
-    <br>
-    <h3>Atención general</h3>
-    <div class="h">{atencion.map(([dia,hora],i)=><div data-d={['12345','6','0'][i]}><span>{dia}</span><span>{hora}</span></div>)}</div>
-    <p><small>En feriados pueden variar.</small></p>
+<section class="section w schedule-layout" id="horarios">
+  <div class="schedule-content">
+    <div class="schedule-card">
+      <h2>Extracciones</h2><p>Atención por orden de llegada.</p>
+      <div class="h">{horariosExtraccion.map(h=><div data-d={h.dias.join('')}><span>{h.etiqueta}</span><strong>{horaVisible(h.inicio)} a {horaVisible(h.fin)} hs</strong></div>)}</div>
+      <p class="note">Si tu estudio requiere un horario específico, consultanos previamente.</p>
+      <a class="text-link" href={wa('Hola MADALAB, quisiera confirmar el horario de una extracción.')}>Consultar horario especial ↗</a>
+    </div>
+    <div class="schedule-card">
+      <h2>Atención general</h2><p>Horarios habituales, sujetos a cambios en feriados.</p>
+      <div class="h">{atencion.map(([dia,hora],i)=><div data-d={['12345','6','0'][i]}><span>{dia}</span><strong>{hora}</strong></div>)}</div>
+    </div>
   </div>
-  <figure><img class="foto" loading="lazy" src={path('assets/atencion.webp')} alt="Atención en laboratorio" width="640" height="480"><figcaption><small>Imagen ilustrativa</small></figcaption></figure>
+  <figure class="schedule-photo"><img src={path('assets/atencion.webp')} alt="Consulta en un ambiente de salud" loading="lazy" width="1000" height="750"><figcaption>Imagen ilustrativa</figcaption></figure>
 </section>

@@ -1,10 +1,54 @@
 ---
-import { path } from "../paths";
+import { path } from '../paths';
 import Base from '../layouts/Base.astro';
 import Estado from '../components/Estado.astro';
-import Pasos from '../components/Pasos.astro';
+import { lab, wa } from '../data';
+const accesos = [
+ {titulo:'Estudios', texto:'Consultá las áreas de análisis y su disponibilidad.', link:'estudios/', action:'Ver estudios'},
+ {titulo:'Antes de venir', texto:'Confirmá la preparación y documentación de tu estudio.', link:'pacientes/', action:'Información útil'},
+ {titulo:'Resultados', texto:'Consultá el plazo y la modalidad de entrega.', link:'resultados/', action:'Consultar resultados'},
+];
 ---
-<Base t="Laboratorio de análisis clínicos" d="Análisis clínicos y microbiológicos en Ranchos.">
-<header class="hero"><div class="fondo"></div><div class="w"><div><h1><span><i>Precisión en cada análisis.</i></span><span><i>Cercanía en cada atención.</i></span></h1><p class="l">Laboratorio de análisis clínicos y microbiológicos en Ranchos.</p><div class="acc"><a class="btn p" href={path('pacientes/')}>Realizar una consulta</a><a class="btn" href={path('contacto/')}>Cómo llegar</a></div></div><Estado/></div></header>
-<section class="w r"><h2>¿En qué podemos ayudarle?</h2><nav class="indice" aria-label="Secciones"><a href={path('estudios/')}><b>Estudios</b><span>Busque un área y consulte disponibilidad.</span><em>→</em></a><a href={path('pacientes/')}><b>Pacientes</b><span>Prepare su visita y envíe su consulta.</span><em>→</em></a><a href={path('horarios/')}><b>Horarios</b><span>Extracciones y atención general.</span><em>→</em></a><a href={path('nosotros/')}><b>Quiénes somos</b><span>El laboratorio y su dirección técnica.</span><em>→</em></a></nav></section><Pasos/>
+<Base t="Laboratorio de análisis clínicos" d="Madalab, laboratorio de análisis clínicos y microbiológicos en Ranchos. Consultá horarios, estudios y preparación por WhatsApp.">
+  <section class="hero w">
+    <div class="hero-copy">
+      <p class="location-label"><span aria-hidden="true"></span>Ranchos, Buenos Aires</p>
+      <h1>Análisis clínicos.<br><em>Atención cercana.</em></h1>
+      <p class="lead">Consultá la disponibilidad y la preparación de tu estudio, y organizá tu visita al laboratorio.</p>
+      <div class="acc hero-actions">
+        <a class="btn p" href={wa('Hola MADALAB, quisiera realizar una consulta.')}>Consultar por WhatsApp <span aria-hidden="true">↗</span></a>
+        <a class="btn" href={path('contacto/')}>Cómo llegar <span aria-hidden="true">→</span></a>
+      </div>
+      <Estado compacto/>
+    </div>
+    <figure class="hero-media">
+      <div class="hero-image"><img src={path('assets/laboratorio.webp')} alt="Profesional de laboratorio preparando una muestra" width="1000" height="750" fetchpriority="high"></div>
+      <figcaption>Imagen ilustrativa</figcaption>
+      <div class="hero-location">
+        <div><strong>{lab.direccion}</strong><span>{lab.localidad}, {lab.provincia}</span></div>
+        <a href={lab.indicacionesMapa} aria-label="Cómo llegar a Madalab">Mapa <span aria-hidden="true">↗</span></a>
+      </div>
+    </figure>
+  </section>
+
+  <section class="quick-section">
+    <div class="w">
+      <h2>¿Qué necesitás consultar?</h2>
+      <nav class="quick-links" aria-label="Información para tu visita">
+        {accesos.map(a=><a href={path(a.link)} class="quick-link">
+          <span class="quick-inner"><strong>{a.titulo}</strong><span>{a.texto}</span><span class="quick-action">{a.action} <b aria-hidden="true">→</b></span></span>
+        </a>)}
+      </nav>
+    </div>
+  </section>
+  <section class="w home-intro">
+    <figure class="intro-photo"><img src={path('assets/atencion.webp')} alt="Consulta entre una profesional de salud y una persona" loading="lazy" width="1000" height="750"><figcaption>Imagen ilustrativa</figcaption></figure>
+    <div class="intro-text">
+      <h2>Conocé Madalab</h2>
+      <p>Somos un laboratorio de análisis clínicos y microbiológicos de Ranchos. Queremos que cada persona pueda orientarse antes de venir y encuentre un canal directo para sus dudas.</p>
+      <div class="signature"><strong>{lab.directora}</strong><span>Directora técnica · {lab.matricula}</span></div>
+      <a class="text-link" href={path('nosotros/')}>Conocé el laboratorio <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
 </Base>

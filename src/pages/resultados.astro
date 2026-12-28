@@ -1,7 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHeading from '../components/PageHeading.astro';
+import { lab, wa } from '../data';
 ---
-<Base t="Resultados" d="Consulte el plazo y la modalidad de entrega de sus análisis.">
-<header class="cab"><div class="w"><h1>Resultados</h1><p>Consulte el plazo y la modalidad de entrega de sus análisis.</p></div></header>
-<section class="w"><a class="btn p" href="https://wa.me/5492241680697?text=Hola%2C%20quisiera%20consultar%20por%20mis%20resultados.">Consultar por mis resultados</a></section>
+<Base t="Consulta de resultados" d="Consultá a Madalab el plazo y la modalidad de entrega de tus análisis.">
+ <PageHeading titulo="Consultar resultados" descripcion="Contactá al laboratorio para conocer el plazo y la modalidad de entrega de tu estudio."/>
+ <section class="w section result-section">
+   <div class="result-panel">
+     <h2>Comunicate con Madalab</h2>
+     <p>Consultá directamente por el estado de tus resultados. Esta página no permite visualizar informes ni ingresar datos clínicos.</p>
+     <div class="acc"><a class="btn p" href={wa('Hola MADALAB, quisiera consultar por mis resultados.')}>Consultar por WhatsApp ↗</a><a class="btn" href={`tel:${lab.tel}`}>Llamar al laboratorio</a></div>
+   </div>
+ </section>
 </Base>

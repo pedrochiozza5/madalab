@@ -1,18 +1,25 @@
 ---
-import { areasConsulta, lab } from '../data';
+import { areasConsulta, areas, wa } from '../data';
 import { path } from '../paths';
+const confirmadas=areas.filter(a=>a.confirmada);
 ---
-<section class="osc" id="estudios">
-  <div class="w r">
-    <h2>Consultar especialidades</h2>
-    <p>Seleccione un área para consultar disponibilidad y modalidad de realización. Este listado es orientativo y no implica que todos los estudios se realicen en el laboratorio.</p>
-    <br>
-    <label for="b">Buscar especialidad</label>
-    <input type="search" id="b" placeholder="Ej.: hematología">
-    <div class="chips" id="areas">
-      {areasConsulta.map(a => <a href={lab.whatsapp + '?text=' + encodeURIComponent('Hola, quisiera consultar por ' + a + '.')}>{a}</a>)}
-    </div>
-    <p id="nada" hidden role="status">No está en la lista. <a href={lab.whatsapp}>Consúltenos por WhatsApp</a>.</p>
-    <p style="margin-top:1.5rem"><a href={path('analisis-clinicos/microbiologia/')}>Conocer el área de Microbiología</a></p>
+<section class="w section study-section" id="estudios">
+  <div class="section-intro">
+    <h2>Áreas de análisis</h2>
+    <p>Seleccioná una especialidad para consultar su disponibilidad con el laboratorio.</p>
   </div>
+  {confirmadas.length > 0 && <div class="confirmed-areas">
+    {confirmadas.map(a=><a href={path('analisis-clinicos/'+a.slug+'/')} class="feature-area"><div><h3>{a.nombre}</h3><p>{a.texto}</p></div><span class="text-link">Conocé el área →</span></a>)}
+  </div>}
+  <div class="study-search">
+    <label for="b">Buscar otras áreas de consulta</label>
+    <input type="search" id="b" placeholder="Ej.: hematología" autocomplete="off">
+    <p>Listado orientativo. No implica que todos los estudios se realicen en el laboratorio.</p>
+  </div>
+  <div id="areas" class="areas-groups">
+    {areasConsulta.map(grupo=><section data-area-group class="area-group"><h3>{grupo.nombre}</h3><div class="area-list">
+      {grupo.areas.map(a=><a href={wa('Hola MADALAB, quisiera consultar por '+a+'.')}><span>{a}</span><span aria-hidden="true">↗</span></a>)}
+    </div></section>)}
+  </div>
+  <p class="no-results" id="nada" hidden role="status">No encontramos esa área. <a href={wa('Hola MADALAB, quisiera consultar por un estudio.')}>Consultanos por WhatsApp.</a></p>
 </section>

@@ -1,15 +1,20 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { areas, lab } from '../../data';
+import PageHeading from '../../components/PageHeading.astro';
+import { areas, wa } from '../../data';
 import { path } from '../../paths';
 export function getStaticPaths() {
-  return areas.filter(a=>a.confirmada).map(a=>({params:{slug:a.slug},props:{area:a}}));
+ return areas.filter(a=>a.confirmada).map(a=>({params:{slug:a.slug},props:{area:a}}));
 }
-const {area} = Astro.props;
+const {area}=Astro.props;
 ---
 <Base t={area.nombre} d={area.texto}>
-  <header class="cab"><div class="w"><h1>{area.nombre}</h1><p>{area.texto}</p></div></header>
-  <section class="w"><p>Consulte con el laboratorio la disponibilidad, preparación y modalidad de realización del análisis solicitado.</p><br>
-    <div class="acc"><a class="btn p" href={lab.whatsapp+'?text='+encodeURIComponent('Hola, quisiera consultar por '+area.nombre+'.')}>Consultar por WhatsApp</a><a class="btn" href={path('estudios/')}>Ver otros estudios</a></div>
-  </section>
+ <PageHeading titulo={area.nombre} descripcion={area.texto}/>
+ <section class="w section detail-section">
+   <div class="detail-card">
+     <h2>Consultar un análisis</h2>
+     <p>Consultá al laboratorio la disponibilidad, preparación y modalidad de realización del análisis indicado.</p>
+     <div class="acc"><a class="btn p" href={wa('Hola MADALAB, quisiera consultar por '+area.nombre+'.')}>Consultar por WhatsApp ↗</a><a class="btn" href={path('estudios/')}>Volver a estudios</a></div>
+   </div>
+ </section>
 </Base>

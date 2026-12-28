@@ -1,5 +1,6 @@
 (() => {
   const $ = s => document.querySelector(s);
+
   const form = $('#f');
   if (form) {
     const env = $('#env'), msg = $('#m');
@@ -7,7 +8,7 @@
       const d = new FormData(form);
       const q = String(d.get('q') || '').toLowerCase();
       const c = String(d.get('c') || '').toLowerCase();
-      const text = `Hola MADALAB, quisiera ${q}. Cobertura: ${c}.`;
+      const text = `Hola MADALAB, quisiera ${q}.` + (c && c !== "sin indicar" ? ` Cobertura: ${c}.` : "");
       msg.textContent = text;
       const link = new URL(env.dataset.whatsapp);
       link.searchParams.set('text', text);
@@ -20,73 +21,95 @@
 
   const filter = $('#b');
   if (filter) {
-    const normalize = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-    filter.addEventListener('input', () => {
+    const normalize = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    const updateFilter = () => {
       const term = normalize(filter.value.trim());
-      let n = 0;
-      document.querySelectorAll('#areas a').forEach(a => {
-        a.hidden = !normalize(a.textContent).includes(term);
-        if (!a.hidden) n++;
+      let count = 0;
+      document.querySelectorAll('#areas [data-area-group]').forEach(group => {
+        let visible = 0;
+        group.querySelectorAll('a').forEach(a => {
+          a.hidden = !normalize(a.textContent).includes(term);
+          if (!a.hidden) visible++;
+        });
+        group.hidden = visible === 0;
+        count += visible;
       });
-      $('#nada').hidden = n > 0;
-    });
+      $('#nada').hidden = count > 0;
+    };
+    filter.addEventListener('input', updateFilter);
+    updateFilter();
   }
 
-  const horarios = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/Argentina/Buenos_Aires', weekday: 'short',
-    hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  // The calculation uses the laboratory's time zone, never the visitor's device time zone.
+  const localClock = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit',
+    day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
   });
+  const weekday = new Intl.DateTimeFormat('es-AR', { weekday: 'long', timeZone: 'UTC' });
+  const minuteOf = h => {const [hours, minutes] = h.split(':').map(Number); return hours * 60 + minutes;};
+  const displayTime = h => h.replace(/^0/, '');
+  const iso = date => date.toISOString().slice(0,10);
+  const status = $('#estado');
+  const schedule = status ? JSON.parse(status.dataset.schedule || '[]') : [];
+  const exceptions = status ? JSON.parse(status.dataset.exceptions || '[]') : [];
+  const forDay = date => {
+    const special = exceptions.find(item => item.fecha === iso(date));
+    if (special?.cerrado) return null;
+    if (special?.inicio && special?.fin) return {inicio:special.inicio, fin:special.fin, especial:true};
+    const regular = schedule.find(item => item.dias.includes(date.getUTCDay()));
+    return regular || null;
+  };
   function clock() {
-    const parts = Object.fromEntries(horarios.formatToParts(new Date()).map(x => [x.type, x.value]));
-    const day = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(parts.weekday);
-    const mins = Number(parts.hour) * 60 + Number(parts.minute);
-    const start = day === 6 ? 480 : 450;
-    const hasToday = day > 0 && mins < 590;
-    const active = hasToday && mins >= start;
-    document.querySelectorAll('[data-d]').forEach(el => el.classList.toggle('hoy', el.dataset.d.includes(String(day))));
-    const state = $('#estado');
-    if (!state) return;
-    state.classList.toggle('on', active);
-    const nextDay = hasToday ? day : (day + 1) % 7 || 1;
-    const when = hasToday ? 'Hoy' : day === 6 ? 'El lunes' : 'Mañana';
-    $('#e1').textContent = active ? 'Horario habitual de extracciones' : 'Próximas extracciones';
-    $('#e2').textContent = active ? 'Hasta las 9:50 hs' : `${when} ${nextDay === 6 ? '8:00' : '7:30'} hs`;
-    $('#e3').textContent = 'Por orden de llegada. Consulte si su estudio requiere horario especial.';
+    const parts = Object.fromEntries(localClock.formatToParts(new Date()).map(p=>[p.type,p.value]));
+    const date = new Date(Date.UTC(Number(parts.year),Number(parts.month)-1,Number(parts.day)));
+    const mins = Number(parts.hour)*60 + Number(parts.minute);
+    document.querySelectorAll('[data-d]').forEach(el=>el.classList.toggle('hoy',el.dataset.d.includes(String(date.getUTCDay()))));
+    if (!status) return;
+    const planned = forDay(date);
+    const special = exceptions.find(item=>item.fecha===iso(date));
+    const active = planned && mins>=minuteOf(planned.inicio) && mins<minuteOf(planned.fin);
+    status.classList.toggle('on', Boolean(active));
+    if (active) {
+      $('#e1').textContent = planned.especial ? 'Horario especial de extracciones' : 'Dentro del horario habitual';
+      $('#e2').textContent = 'Hasta las '+ displayTime(planned.fin) +' hs';
+    } else {
+      let nextDate, nextSchedule, offset;
+      for (let i=0;i<367;i++) {
+        const candidate = new Date(date);
+        candidate.setUTCDate(candidate.getUTCDate()+i);
+        const s=forDay(candidate);
+        if (s && (i>0 || mins<minuteOf(s.inicio))) { nextDate=candidate; nextSchedule=s; offset=i; break; }
+      }
+      $('#e1').textContent = 'Próximas extracciones';
+      if (nextSchedule) {
+        const when = offset===0 ? 'Hoy' : offset===1 ? 'Mañana' : offset<7 ? 'El '+weekday.format(nextDate) : nextDate.toLocaleDateString('es-AR',{timeZone:'UTC',day:'numeric',month:'short'});
+        $('#e2').textContent = when+' · '+displayTime(nextSchedule.inicio)+' hs';
+      } else {
+        $('#e2').textContent = 'Consultá disponibilidad';
+      }
+    }
+    $('#e3').textContent = special?.nota || (special?.cerrado ? 'No hay extracciones programadas para hoy.' : 'Por orden de llegada.');
   }
-  if ($('#estado') || document.querySelector('[data-d]')) {
+  if (status || document.querySelector('[data-d]')) {
     clock();
     setInterval(clock, 60_000);
   }
 
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduced && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('v');
-        observer.unobserve(e.target);
-      }
-    }), {threshold:.05});
-    document.querySelectorAll('.r').forEach(e => observer.observe(e));
-    document.documentElement.classList.add('js');
-  }
-  const nav = $('.site-nav'), menu = $('#menu'), progress = $('#avance');
+  const nav = $('.site-nav'), menu = $('#menu');
   if (nav && menu) {
+    const isOpen = () => nav.classList.contains('abierto');
     const open = value => {
       nav.classList.toggle('abierto', value);
       menu.setAttribute('aria-expanded', String(value));
     };
-    menu.addEventListener('click', () => open(!nav.classList.contains('abierto')));
+    menu.addEventListener('click', () => open(!isOpen()));
     nav.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => open(false)));
+    document.addEventListener('click', event => {
+      if (isOpen() && event.target instanceof Node && !nav.contains(event.target)) open(false);
+    });
     addEventListener('keydown', event => {
-      if (event.key === 'Escape' && nav.classList.contains('abierto')) { open(false); menu.focus(); }
+      if (event.key === 'Escape' && isOpen()) { open(false); menu.focus(); }
     });
     document.documentElement.classList.add('menu-ready');
-    const scroll = () => {
-      const y = scrollY, total = document.documentElement.scrollHeight - innerHeight;
-      if (progress) progress.style.width = (total > 0 ? Math.min(100, Math.max(0, y/total*100)) : 0) + '%';
-      nav.classList.toggle('min', y > 40);
-    };
-    addEventListener('scroll', scroll, {passive:true});
-    scroll();
   }
 })();
