@@ -12,7 +12,7 @@ const initial = 'Hola MADALAB, quisiera conocer la preparación.';
       <fieldset><legend>¿Qué necesitás?</legend><div class="op" id="q">
         {consultas.map((t,i)=><label><input type="radio" name="q" value={t} checked={i===0}><span>{t}</span></label>)}
       </div></fieldset>
-      <fieldset><legend>¿Cómo te atendés? (opcional)</legend><div class="op" id="c">
+      <fieldset id="cobertura"><legend>¿Cómo te atendés? (opcional)</legend><div class="op" id="c">
         {coberturas.map((t,i)=><label><input type="radio" name="c" value={t} checked={i===0}><span>{t}</span></label>)}
       </div></fieldset>
     </div>

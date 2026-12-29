@@ -18,7 +18,7 @@ const links = [
   ['nosotros/', 'Nosotros'], ['contacto/', 'Contacto'],
 ];
 const active = (route: string) => Astro.url.pathname.startsWith(path(route)) ||
-  (route === 'estudios/' && Astro.url.pathname.includes('/analisis-clinicos/'));
+  (route === 'estudios/' && (Astro.url.pathname.includes('/analisis-clinicos/') || Astro.url.pathname.includes('/estudio/')));
 const ld = {
   '@context': 'https://schema.org', '@type': 'DiagnosticLab', name: lab.nombre,
   description: 'Laboratorio de análisis clínicos y microbiológicos en Ranchos, Buenos Aires.',
@@ -59,7 +59,7 @@ const ld = {
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <nav class="site-nav w" aria-label="Principal">
-      <a class="m" href={path()} aria-label="Madalab, inicio">
+      <a class="m" href={path()}>
         <img src={path('assets/logo.webp')} alt="" width="42" height="35">
         <span><strong>MADALAB</strong><small>Laboratorio de análisis clínicos</small></span>
       </a>
@@ -99,7 +99,7 @@ const ld = {
       <a href={path('privacidad/')}>Privacidad</a>
     </div>
   </footer>
-  <div class="bar" aria-label="Accesos de contacto"><a href={`tel:${lab.tel}`}>Llamar</a><a href={wa('Hola MADALAB, quisiera realizar una consulta.')}>WhatsApp</a><a href={lab.indicacionesMapa}>Cómo llegar</a></div>
-  <script is:inline src={path('app.js')} defer></script>
+  <nav class="bar" aria-label="Accesos de contacto"><a href={`tel:${lab.tel}`}>Llamar</a><a href={wa('Hola MADALAB, quisiera realizar una consulta.')}>WhatsApp</a><a href={lab.indicacionesMapa}>Cómo llegar</a></nav>
+  <script is:inline src={path('app.js')+'?v=3.0.0'} defer></script>
 </body>
 </html>

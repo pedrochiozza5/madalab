@@ -4,9 +4,10 @@ import Base from '../layouts/Base.astro';
 import Estado from '../components/Estado.astro';
 import { lab, wa } from '../data';
 const accesos = [
- {titulo:'Estudios', texto:'Conocé las áreas de análisis y consultá su disponibilidad.', link:'estudios/', action:'Ver estudios'},
- {titulo:'Antes de venir', texto:'Confirmá la preparación y documentación de tu análisis.', link:'pacientes/', action:'Preparar mi visita'},
- {titulo:'Resultados', texto:'Consultá el plazo y la modalidad de entrega.', link:'resultados/', action:'Consultar resultados'},
+ {titulo:'Consultar un estudio', texto:'Buscá por nombre, abreviatura o especialidad.', link:'estudios/', action:'Buscar estudios'},
+ {titulo:'Preparar mi visita', texto:'Preparación, documentación e indicaciones.', link:'pacientes/', action:'Antes de venir'},
+ {titulo:'Horarios de extracción', texto:'Por orden de llegada y horarios especiales.', link:'horarios/', action:'Ver horarios'},
+ {titulo:'Consultar cobertura', texto:'Obras sociales, prepagas y atención particular.', link:'pacientes/#cobertura', action:'Consultar cobertura'},
 ];
 ---
 <Base t="Laboratorio de análisis clínicos" d="Madalab, laboratorio de análisis clínicos y microbiológicos en Ranchos. Consultá horarios, estudios y preparación por WhatsApp.">
@@ -34,6 +35,7 @@ const accesos = [
 
   <section class="w home-practical" aria-label="Horarios y ubicación">
     <Estado compacto/>
+    <Estado compacto tipo="atencion"/>
     <div class="home-address">
       <p class="field-label">Visitanos</p>
       <strong>{lab.direccion}</strong>
@@ -49,6 +51,7 @@ const accesos = [
         <span class="quick-inner"><strong>{a.titulo}</strong><span>{a.texto}</span><span class="quick-action">{a.action} <b aria-hidden="true">→</b></span></span>
       </a>)}
     </nav>
+    <div class="results-strip"><div><strong>¿Ya te hiciste el análisis?</strong><span>Consultá cómo recibir tus resultados.</span></div><a class="text-link" href={path('resultados/')}>Consultar resultados <span aria-hidden="true">→</span></a></div>
   </section>
 
   <section class="home-story">

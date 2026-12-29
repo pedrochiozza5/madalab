@@ -21,10 +21,23 @@ export const horariosExtraccion: Horario[] = [
 ];
 export const horaVisible = (hora: string) => hora.replace(/^0/, '');
 export const extracciones = horariosExtraccion.map(h => [h.etiqueta, `${horaVisible(h.inicio)} a ${horaVisible(h.fin)} hs`]);
-export const atencion = [
-  ['Lunes a viernes','7:30 a 12:30 y 16:30 a 19:00 hs'],
-  ['Sábados','8:00 a 12:00 hs'], ['Domingos','Cerrado']
+// Atención general y extracciones son servicios distintos, con excepciones independientes.
+export type Franja = { inicio: string; fin: string };
+export type Jornada = { dias: number[]; etiqueta: string; franjas: Franja[] };
+export type ExcepcionAtencion = { fecha: string; cerrado?: boolean; franjas?: Franja[]; nota?: string };
+export const horariosAtencion: Jornada[] = [
+  { dias:[1,2,3,4,5], etiqueta:'Lunes a viernes', franjas:[{inicio:'07:30',fin:'12:30'},{inicio:'16:30',fin:'19:00'}] },
+  { dias:[6], etiqueta:'Sábados', franjas:[{inicio:'08:00',fin:'12:00'}] },
+  { dias:[0], etiqueta:'Domingos', franjas:[] },
 ];
+export const excepcionesAtencion: ExcepcionAtencion[] = [];
+export const franjaVisible = (f: Franja) => `${horaVisible(f.inicio)} a ${horaVisible(f.fin)}`;
+export const atencion = horariosAtencion.map(h => [h.etiqueta, h.franjas.length ? h.franjas.map(franjaVisible).join(' y ')+' hs' : 'Cerrado']);
+
+// Catálogo de análisis individuales. Publicar únicamente servicios aprobados por
+// la dirección técnica, con indicación y disponibilidad también aprobadas.
+export type EstudioConfirmado = { slug: string; nombre: string; area: string; aliases: string[]; descripcion: string; preparacion?: string };
+export const estudiosConfirmados: EstudioConfirmado[] = [];
 
 // Las fichas detalladas sólo se publican si la prestación fue confirmada.
 const area = (slug: string, nombre: string, texto: string, confirmada = false) => ({ slug, nombre, texto, confirmada });
@@ -45,6 +58,25 @@ export const areasConsulta = [
   { nombre: 'Inmunología y microbiología', areas: ['Microbiología','Virología e inmunoserología','Autoinmunidad y alergias','Infectología molecular'] },
   { nombre: 'Estudios especializados', areas: ['Andrología','Citología','Filiaciones','Histocompatibilidad','Medicina genómica','Oncohematología','Pesquisa neonatal','Toxicología y monitoreo de medicamentos'] },
 ];
+// Términos para orientar una búsqueda hacia un área; NO confirman prestaciones.
+export const aliasesConsulta: Record<string, string[]> = {
+  'Química clínica':['quimica','glucemia','glucosa','colesterol','trigliceridos','creatinina','urea','hepatograma','perfil lipidico','TGO','TGP','ALT','AST'],
+  'Hematología y hemostasia':['hematologia','hemograma','recuento globular','plaquetas','coagulacion','coagulograma','RIN','TP','KPTT'],
+  'Endocrinología y metabolismo':['endocrinologia','hormonas','tiroides','TSH','T3','T4','T4 libre','insulina'],
+  'Proteínas':['proteinas','proteinograma','albumina','proteina c reactiva','PCR'],
+  'Microbiología':['microbiologia','cultivo','urocultivo','hemocultivo','antibiograma','micologia','bacteriologia'],
+  'Virología e inmunoserología':['virologia','serologia','anticuerpos','inmunologia'],
+  'Autoinmunidad y alergias':['autoinmunidad','alergia','ANA','IgE'],
+  'Infectología molecular':['infectologia','biologia molecular','PCR'],
+  'Andrología':['andrologia','espermograma'],
+  'Citología':['citologia','PAP','papanicolaou'],
+  'Filiaciones':['filiacion','paternidad','ADN'],
+  'Histocompatibilidad':['HLA'],
+  'Medicina genómica':['genetica','genomica'],
+  'Oncohematología':['oncohematologia'],
+  'Pesquisa neonatal':['pesquisa','neonatal'],
+  'Toxicología y monitoreo de medicamentos':['toxicologia','monitoreo','medicamentos'],
+};
 export const preguntas = [
   ['¿Necesito sacar turno para la extracción?','La atención es por orden de llegada. Si tu estudio requiere un horario específico, consultanos antes de venir.'],
   ['¿Necesito ayuno?','Depende del análisis indicado. Confirmá con el laboratorio la preparación y el horario que corresponden a tu estudio.'],

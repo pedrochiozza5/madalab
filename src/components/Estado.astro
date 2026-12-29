@@ -1,17 +1,27 @@
 ---
-import { lab, horariosExtraccion, excepciones, horaVisible } from '../data';
-interface Props { compacto?: boolean; mostrarTabla?: boolean }
-const {compacto = false, mostrarTabla = true} = Astro.props;
-const inicial = horariosExtraccion[0];
+import { wa, horariosExtraccion, excepciones, horariosAtencion, excepcionesAtencion, horaVisible, franjaVisible } from '../data';
+import { path } from '../paths';
+interface Props { compacto?: boolean; mostrarTabla?: boolean; tipo?: 'extracciones'|'atencion'; }
+const {compacto = false, mostrarTabla = true, tipo = 'extracciones'} = Astro.props;
+const esExtraccion = tipo === 'extracciones';
+const schedule = esExtraccion
+  ? horariosExtraccion.map(h=>({dias:h.dias, etiqueta:h.etiqueta, franjas:[{inicio:h.inicio,fin:h.fin}]}))
+  : horariosAtencion;
+const special = esExtraccion
+  ? excepciones.map(e=>({fecha:e.fecha,cerrado:e.cerrado,franjas:e.inicio&&e.fin?[{inicio:e.inicio,fin:e.fin}]:undefined,nota:e.nota}))
+  : excepcionesAtencion;
+const regular = schedule[0]?.franjas.map(franjaVisible).join(' y ');
 ---
-<aside class:list={['estado',{'estado-compacto':compacto, 'estado-con-tabla':mostrarTabla}]} id="estado" data-schedule={JSON.stringify(horariosExtraccion)} data-exceptions={JSON.stringify(excepciones)}>
+<section class:list={['estado','estado-'+tipo,{'estado-compacto':compacto, 'estado-con-tabla':mostrarTabla}]} data-schedule-type={tipo} data-schedule={JSON.stringify(schedule)} data-exceptions={JSON.stringify(special)} aria-label={esExtraccion?'Horario de extracciones':'Horario de atención general'}>
   <div class="estado-main">
-    <div class="estado-head"><span class="dot" aria-hidden="true"></span><p id="e1">Horario habitual de extracciones</p></div>
-    <p class="estado-time" id="e2">{horaVisible(inicial.inicio)} a {horaVisible(inicial.fin)} hs</p>
-    <p class="estado-info" id="e3">Por orden de llegada.</p>
+    <h2 class="estado-service">{esExtraccion?'Extracciones':'Atención general'}</h2>
+    <p class="estado-head"><span class="dot" aria-hidden="true"></span><span data-status-label>Horario habitual</span></p>
+    <p class="estado-time" data-status-time>{regular} hs</p>
+    <p class="estado-info" data-status-info>{esExtraccion?'Por orden de llegada.':'Consultas y administración.'}</p>
+    <p class="estado-exception" data-status-exception hidden></p>
   </div>
   {mostrarTabla && <div class="estado-table" aria-label="Horarios habituales">
-    {horariosExtraccion.map(h=><div><span>{h.etiqueta}</span><strong>{horaVisible(h.inicio)}–{horaVisible(h.fin)} hs</strong></div>)}
+    {schedule.filter(h=>h.franjas.length>0).map(h=><div><span>{h.etiqueta}</span><strong>{h.franjas.map(f=>horaVisible(f.inicio)+'–'+horaVisible(f.fin)).join(' y ')} hs</strong></div>)}
   </div>}
-  <p class="note">En feriados pueden variar. <a href={lab.whatsapp}>Confirmá si tenés dudas.</a></p>
-</aside>
+  <p class="note">En feriados pueden variar. <a href={esExtraccion||!mostrarTabla?wa('Hola MADALAB, quisiera confirmar el horario de '+(esExtraccion?'extracciones.':'atención general.')):path('horarios/')}>{esExtraccion||!mostrarTabla?'Consultar horario.':'Ver todos los horarios.'}</a></p>
+</section>

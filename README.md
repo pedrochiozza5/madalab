@@ -1,4 +1,4 @@
-# MADALAB PRO · Web institucional 2.2
+# MADALAB PRO · Web institucional 3.0
 
 Sitio multipágina de Madalab, con Astro, TypeScript y fuentes locales.
 No es un portal de pacientes, no guarda datos clínicos ni ofrece autenticación. El sistema oficial y el panel administrativo se integrarán más adelante.
@@ -28,6 +28,10 @@ En Hostinger, compile con esas variables y suba dist/ a public_html.
 - `excepciones`: cambios por fecha local de Argentina. Ejemplo de formato, no información real:
   `{fecha:'AAAA-MM-DD', cerrado:true, nota:'Texto confirmado por el laboratorio'}` o
   `{fecha:'AAAA-MM-DD', inicio:'08:00', fin:'09:00', nota:'Horario excepcional confirmado'}`.
+- `horariosAtencion`: franjas habituales de atención general (puede haber más de una por día).
+- `excepcionesAtencion`: excepciones independientes de extracciones. Ejemplo no real: `{fecha:'AAAA-MM-DD', cerrado:true, nota:'Aviso confirmado'}` o `{fecha:'AAAA-MM-DD', franjas:[{inicio:'08:00',fin:'12:00'}], nota:'Horario confirmado'}`. Una excepción de extracciones no modifica automáticamente atención general.
+- `aliasesConsulta`: palabras y abreviaturas para orientar la búsqueda por áreas, no son prestaciones ofrecidas.
+- `estudiosConfirmados`: catálogo de estudios individuales aprobado por la dirección técnica. Vacío hasta recibir el listado real. Los campos slug, nombre, área, aliases y descripción generan la ficha; preparación es opcional y sólo puede publicarse cuando está aprobada.
 - Sólo incluir especialidades, coberturas, excepciones e indicaciones aprobadas por la dirección técnica.
 - Las áreas de consulta orientativas no son prestaciones confirmadas.
 - Reemplazar fotografías ilustrativas en `public/assets/` por imágenes reales autorizadas cuando estén disponibles.

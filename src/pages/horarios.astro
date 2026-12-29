@@ -1,11 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeading from '../components/PageHeading.astro';
-import Estado from '../components/Estado.astro';
 import Horarios from '../components/Horarios.astro';
 import { extracciones } from '../data';
 ---
 <Base t="Horarios de extracciones" d={extracciones.map(([dia,hora])=>dia+": "+hora).join(". ")+". Atención por orden de llegada."}>
- <PageHeading titulo="Horarios de atención" descripcion="Organizá tu visita. Las extracciones son por orden de llegada."><Estado compacto mostrarTabla={false}/></PageHeading>
+ <PageHeading titulo="Horarios de atención" descripcion="Organizá tu visita. Las extracciones son por orden de llegada."></PageHeading>
  <Horarios/>
 </Base>

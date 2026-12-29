@@ -1,9 +1,11 @@
 ---
 import { path } from '../paths';
 import { horariosExtraccion, horaVisible, atencion, wa } from '../data';
+import Estado from './Estado.astro';
 ---
 <section class="section w schedule-layout" id="horarios">
   <div class="schedule-content">
+    <div class="schedule-statuses"><Estado compacto mostrarTabla={false}/><Estado compacto mostrarTabla={false} tipo="atencion"/></div>
     <div class="schedule-card">
       <h2>Extracciones</h2><p>Atención por orden de llegada.</p>
       <div class="h">{horariosExtraccion.map(h=><div data-d={h.dias.join('')}><span>{h.etiqueta}</span><strong>{horaVisible(h.inicio)} a {horaVisible(h.fin)} hs</strong></div>)}</div>
